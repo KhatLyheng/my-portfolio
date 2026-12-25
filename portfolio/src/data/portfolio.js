@@ -6,7 +6,7 @@ export const profile = {
   availability: 'Open to new opportunities',
   headline: 'Building fast, accessible web experiences with care.',
   bio: 'I design and build clean, resilient web applications—focusing on modern frontend architecture, thoughtful UX, and maintainable backend APIs.',
-  email: 'alex@example.com',
+  email: 'alucard.77.mm@gmail.com',
   socials: [
     { label: 'GitHub', href: 'https://github.com' },
     { label: 'LinkedIn', href: 'https://linkedin.com' },

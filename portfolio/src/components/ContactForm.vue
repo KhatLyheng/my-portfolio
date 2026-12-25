@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { profile } from '../data/portfolio.js'
 
 const name = ref('')
 const email = ref('')
@@ -9,10 +10,24 @@ const nameError = ref('')
 const emailError = ref('')
 const messageError = ref('')
 const statusMessage = ref('')
+const statusType = ref('success')
+const isSubmitting = ref(false)
 
 const nameInput = ref(null)
 const emailInput = ref(null)
 const messageInput = ref(null)
+
+const SAVED_CLIENT_KEY = 'portfolio_client_contact'
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED_CLIENT_KEY) || 'null')
+    if (saved?.name) name.value = saved.name
+    if (saved?.email) email.value = saved.email
+  } catch {
+    // Ignore storage errors
+  }
+})
 
 function validateField(field) {
   if (field === 'name') {
@@ -40,7 +55,9 @@ function clearError(field) {
   if (field === 'message') messageError.value = ''
 }
 
-function handleSubmit() {
+async function handleSubmit() {
+  if (isSubmitting.value) return
+
   validateField('name')
   validateField('email')
   validateField('message')
@@ -58,10 +75,54 @@ function handleSubmit() {
     return
   }
 
-  statusMessage.value = `Thanks, ${name.value.trim()}! Your message is ready — connect this form to your email or API endpoint to send live.`
-  name.value = ''
-  email.value = ''
-  message.value = ''
+  const clientName = name.value.trim()
+  const clientEmail = email.value.trim()
+  const clientMessage = message.value.trim()
+
+  try {
+    localStorage.setItem(
+      SAVED_CLIENT_KEY,
+      JSON.stringify({ name: clientName, email: clientEmail }),
+    )
+  } catch {
+    // Ignore storage errors
+  }
+
+  isSubmitting.value = true
+  statusMessage.value = ''
+
+  try {
+    const response = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: clientName,
+          email: clientEmail,
+          _replyto: clientEmail,
+          _subject: `Portfolio message from ${clientName}`,
+          message: clientMessage,
+        }),
+      },
+    )
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`)
+    }
+
+    statusType.value = 'success'
+    statusMessage.value = `Thanks, ${clientName}! Your message has been sent to ${profile.email} with your email (${clientEmail}) attached for reply.`
+    message.value = ''
+  } catch {
+    statusType.value = 'error'
+    statusMessage.value = `Could not send automatically right now. Please email ${profile.email} directly.`
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>
 
@@ -147,10 +208,18 @@ function handleSubmit() {
     </div>
 
     <div class="form-actions">
-      <button class="btn btn-primary" type="submit">Send message</button>
+      <button class="btn btn-primary" type="submit" :disabled="isSubmitting">
+        {{ isSubmitting ? 'Sending...' : 'Send message' }}
+      </button>
     </div>
 
-    <p v-if="statusMessage" class="status-text" role="status" aria-live="polite">
+    <p
+      v-if="statusMessage"
+      class="status-text"
+      :class="{ 'status-error': statusType === 'error' }"
+      role="status"
+      aria-live="polite"
+    >
       {{ statusMessage }}
     </p>
   </form>
@@ -219,8 +288,18 @@ textarea:user-invalid,
   font-weight: 500;
 }
 
+.status-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 .form-actions {
   display: flex;
   align-items: center;
+}
+
+.btn[disabled] {
+  opacity: 0.7;
+  cursor: wait;
 }
 </style>

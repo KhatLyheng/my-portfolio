@@ -1,6 +1,6 @@
 export const profile = {
-  name: 'Alex Rivera',
-  initials: 'AR',
+  name: 'Lyheng KHAT',
+  initials: 'LK',
   role: 'Full-Stack Web Developer',
   location: 'San Francisco, CA',
   availability: 'Open to new opportunities',

@@ -1,4 +1,8 @@
 <script setup>
+import avatarImg from './assets/avatar.png'
+import avatarImg2 from './assets/avatar-2.png'
+import avatarImg3 from './assets/avatar-3.png'
+import avatarImg4 from './assets/avatar-4.png'
 import ContactForm from './components/ContactForm.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { profile, projects, skillGroups } from './data/portfolio.js'
@@ -11,19 +15,45 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 
   <main id="main-content" class="container">
     <section id="about" class="hero">
-      <p class="availability">
-        <span class="status-dot" aria-hidden="true" />
-        {{ profile.availability }} · {{ profile.location }}
-      </p>
-      <h1>
-        <span class="gradient-text">{{ profile.headline }}</span>
-      </h1>
-      <p class="hero-bio">
-        Hi, I’m <strong>{{ profile.name }}</strong>, a <span class="role-highlight">{{ profile.role }}</span>. {{ profile.bio }}
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <a class="btn btn-secondary" href="#contact">Get in touch</a>
+      <div class="hero-content">
+        <p class="availability">
+          <span class="status-dot" aria-hidden="true" />
+          {{ profile.availability }} · {{ profile.location }}
+        </p>
+        <h1>
+          <span class="gradient-text">{{ profile.headline }}</span>
+        </h1>
+        <p class="hero-bio">
+          Hi, I’m <strong>{{ profile.name }}</strong>, a <span class="role-highlight">{{ profile.role }}</span>. {{ profile.bio }}
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="avatar-collage">
+          <div class="avatar-frame avatar-main">
+            <img
+              :src="avatarImg"
+              :alt="`${profile.name} illustrated avatar`"
+              width="260"
+              height="260"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="avatar-frame avatar-badge badge-top" aria-hidden="true">
+            <img :src="avatarImg2" alt="" width="88" height="88" decoding="async" />
+          </div>
+          <div class="avatar-frame avatar-badge badge-left" aria-hidden="true">
+            <img :src="avatarImg3" alt="" width="96" height="96" decoding="async" />
+          </div>
+          <div class="avatar-frame avatar-badge badge-bottom" aria-hidden="true">
+            <img :src="avatarImg4" alt="" width="84" height="84" decoding="async" />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -126,10 +156,96 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 <style scoped>
 .hero {
   padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+}
+
+.hero-content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.35rem;
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-collage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.75rem 2.25rem;
+}
+
+.avatar-frame {
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  box-shadow: 0 20px 44px -16px light-dark(rgba(91, 70, 246, 0.35), rgba(6, 182, 212, 0.28));
+  transition: transform 200ms ease;
+}
+
+.avatar-frame:hover {
+  transform: scale(1.04);
+}
+
+.avatar-frame img {
+  display: block;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+
+.avatar-main img {
+  inline-size: clamp(11.5rem, 9.5rem + 6vw, 15.5rem);
+}
+
+.avatar-badge {
+  position: absolute;
+  padding: 3px;
+  box-shadow: 0 12px 28px -10px light-dark(rgba(20, 19, 34, 0.28), rgba(0, 0, 0, 0.6));
+}
+
+.badge-top {
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.5rem;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+
+.badge-top img {
+  inline-size: clamp(4.25rem, 3.5rem + 2vw, 5.5rem);
+}
+
+.badge-left {
+  inset-block-end: 1.5rem;
+  inset-inline-start: 0;
+  background: linear-gradient(135deg, var(--accent-3), var(--accent));
+}
+
+.badge-left img {
+  inline-size: clamp(4.5rem, 3.75rem + 2vw, 5.75rem);
+}
+
+.badge-bottom {
+  inset-block-end: 0;
+  inset-inline-end: 1.25rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+}
+
+.badge-bottom img {
+  inline-size: clamp(4rem, 3.25rem + 2vw, 5rem);
 }
 
 .availability {

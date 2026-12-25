@@ -15,9 +15,11 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
         <span class="status-dot" aria-hidden="true" />
         {{ profile.availability }} · {{ profile.location }}
       </p>
-      <h1>{{ profile.headline }}</h1>
+      <h1>
+        <span class="gradient-text">{{ profile.headline }}</span>
+      </h1>
       <p class="hero-bio">
-        Hi, I’m <strong>{{ profile.name }}</strong>, a {{ profile.role }}. {{ profile.bio }}
+        Hi, I’m <strong>{{ profile.name }}</strong>, a <span class="role-highlight">{{ profile.role }}</span>. {{ profile.bio }}
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">View projects</a>
@@ -32,7 +34,12 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
       </div>
 
       <div class="projects-grid">
-        <article v-for="project in projects" :key="project.id" class="card project-card">
+        <article
+          v-for="(project, index) in projects"
+          :key="project.id"
+          class="card project-card"
+          :style="{ '--card-index': index }"
+        >
           <div class="project-top">
             <h3>{{ project.title }}</h3>
             <span class="project-year">{{ project.year }}</span>
@@ -45,10 +52,10 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
           </ul>
           <div class="project-links">
             <a :href="project.liveUrl" target="_blank" rel="noreferrer">
-              Live demo
+              Live demo →
             </a>
             <a :href="project.repoUrl" target="_blank" rel="noreferrer">
-              Source code
+              Source code →
             </a>
           </div>
         </article>
@@ -62,10 +69,20 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
       </div>
 
       <div class="skills-grid">
-        <article v-for="group in skillGroups" :key="group.category" class="card skill-card">
-          <h3>{{ group.category }}</h3>
+        <article
+          v-for="(group, index) in skillGroups"
+          :key="group.category"
+          class="card skill-card"
+          :data-tone="index % 3"
+        >
+          <div class="skill-card-head">
+            <span class="skill-dot" aria-hidden="true" />
+            <h3>{{ group.category }}</h3>
+          </div>
           <ul class="skill-list">
-            <li v-for="item in group.items" :key="item">{{ item }}</li>
+            <li v-for="item in group.items" :key="item" class="skill-pill">
+              {{ item }}
+            </li>
           </ul>
         </article>
       </div>
@@ -84,14 +101,16 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
           </p>
           <ul class="social-links" aria-label="Social profiles">
             <li v-for="social in profile.socials" :key="social.label">
-              <a :href="social.href" target="_blank" rel="noreferrer">
+              <a class="social-chip" :href="social.href" target="_blank" rel="noreferrer">
                 {{ social.label }}
               </a>
             </li>
           </ul>
         </div>
 
-        <ContactForm />
+        <div class="card contact-card">
+          <ContactForm />
+        </div>
       </div>
     </section>
   </main>
@@ -99,7 +118,7 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© {{ new Date().getFullYear() }} {{ profile.name }}. Built with Vue &amp; Vite.</p>
-      <a href="#about">Back to top</a>
+      <a href="#about">Back to top ↑</a>
     </div>
   </footer>
 </template>
@@ -110,31 +129,46 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .availability {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(8px);
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-strong);
 }
 
 .status-dot {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
   border-radius: var(--radius-full);
   background: var(--success);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent);
 }
 
 .hero h1 {
-  max-inline-size: 18ch;
+  max-inline-size: 17ch;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    var(--text-strong) 0%,
+    var(--accent) 48%,
+    var(--accent-2) 82%,
+    var(--accent-3) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-bio {
@@ -142,10 +176,15 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
 }
 
+.role-highlight {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.875rem;
   margin-block-start: 0.5rem;
 }
 
@@ -153,18 +192,38 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .card {
   container-type: inline-size;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 0.9rem;
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--gradient-brand);
+}
+
+.project-card:hover,
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 16px 32px -14px light-dark(rgba(91, 70, 246, 0.22), rgba(0, 0, 0, 0.55));
 }
 
 .project-top {
@@ -176,8 +235,12 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 
 .project-year {
   font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .project-summary {
@@ -187,25 +250,27 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .tag {
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
   background: var(--surface-muted);
   font-family: var(--mono);
   font-size: 0.75rem;
+  font-weight: 500;
   color: var(--text-strong);
 }
 
 .project-links {
   display: flex;
-  gap: 1rem;
-  padding-block-start: 0.5rem;
+  gap: 1.25rem;
+  padding-block-start: 0.75rem;
   border-block-start: 1px solid var(--border);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -213,7 +278,6 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 
 .project-links a,
 .inline-link,
-.social-links a,
 .site-footer a {
   color: var(--accent);
   text-decoration: none;
@@ -221,18 +285,48 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 
 .project-links a:hover,
 .inline-link:hover,
-.social-links a:hover,
 .site-footer a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.skill-dot {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.skill-card[data-tone='1'] .skill-dot {
+  background: var(--accent-2);
+}
+
+.skill-card[data-tone='2'] .skill-dot {
+  background: var(--accent-3);
+}
+
 .skill-list {
   margin: 0;
-  padding-inline-start: 1.15rem;
+  padding: 0;
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-pill {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--text-strong);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .contact-layout {
@@ -255,11 +349,35 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.625rem;
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding-inline: 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.social-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.contact-card {
+  padding: 1.75rem;
 }
 
 .site-footer {
@@ -274,5 +392,12 @@ import { profile, projects, skillGroups } from './data/portfolio.js'
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+@media (forced-colors: active) {
+  .gradient-text {
+    background: none;
+    color: CanvasText;
+  }
 }
 </style>

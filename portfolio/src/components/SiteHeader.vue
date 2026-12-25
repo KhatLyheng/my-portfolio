@@ -259,14 +259,15 @@ onBeforeUnmount(() => {
 .logo-mark {
   display: inline-grid;
   place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
   border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--gradient-brand);
+  color: #ffffff;
   font-family: var(--mono);
   font-size: 0.875rem;
   font-weight: 700;
+  box-shadow: 0 4px 12px -2px light-dark(rgba(91, 70, 246, 0.35), rgba(99, 102, 241, 0.4));
 }
 
 .theme-toggle,

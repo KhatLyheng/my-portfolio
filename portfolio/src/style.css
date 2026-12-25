@@ -8,25 +8,32 @@
     color-scheme: light;
   }
 
-  --bg: light-dark(#fafaf9, #0f1115);
-  --surface: light-dark(#ffffff, #171a21);
-  --surface-muted: light-dark(#f3f2ef, #1e222b);
-  --text: light-dark(#44403c, #a1a1aa);
-  --text-strong: light-dark(#18181b, #f4f4f5);
-  --border: light-dark(#e4e4e7, #272a34);
-  --accent: light-dark(#2563eb, #60a5fa);
-  --accent-contrast: light-dark(#ffffff, #090d16);
-  --accent-soft: light-dark(rgba(37, 99, 235, 0.1), rgba(96, 165, 250, 0.14));
-  --danger: light-dark(#b91c1c, #f87171);
-  --success: light-dark(#15803d, #4ade80);
+  --bg: light-dark(#f8f7ff, #090b14);
+  --surface: light-dark(#ffffff, #121626);
+  --surface-muted: light-dark(#f1effe, #1b2036);
+  --text: light-dark(#474559, #a9b1c9);
+  --text-strong: light-dark(#141322, #f5f7ff);
+  --border: light-dark(#e2dff5, #252b45);
+
+  --accent: light-dark(#5b46f6, #818cf8);
+  --accent-2: light-dark(#06b6d4, #22d3ee);
+  --accent-3: light-dark(#ec4899, #f472b6);
+  --accent-contrast: #ffffff;
+  --accent-soft: light-dark(rgba(91, 70, 246, 0.12), rgba(129, 140, 248, 0.18));
+
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #06b6d4 55%, #ec4899 100%);
+  --gradient-btn: linear-gradient(135deg, #5b46f6 0%, #2563eb 55%, #0891b2 100%);
+
+  --danger: light-dark(#dc2626, #f87171);
+  --success: light-dark(#16a34a, #4ade80);
 
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
   --radius-full: 9999px;
-  --container-max: 64rem;
+  --container-max: 66rem;
 }
 
 *,
@@ -61,6 +68,11 @@ body {
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);
+  background-image:
+    radial-gradient(60rem 36rem at 10% -5%, light-dark(rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.22)), transparent 60%),
+    radial-gradient(50rem 32rem at 95% 8%, light-dark(rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.18)), transparent 60%),
+    radial-gradient(45rem 30rem at 50% 95%, light-dark(rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.14)), transparent 60%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,23 +81,23 @@ h2,
 h3 {
   margin: 0;
   color: var(--text-strong);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
-  font-weight: 700;
+  font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
+  font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  font-weight: 650;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  font-weight: 700;
 }
 
 h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.1875rem;
+  font-weight: 650;
 }
 
 p {
@@ -120,7 +132,7 @@ a {
   z-index: 100;
   padding: 0.625rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--accent);
+  background: var(--gradient-btn);
   color: var(--accent-contrast);
   font-weight: 600;
   text-decoration: none;
@@ -145,16 +157,23 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-block-end: 2rem;
+  margin-block-end: 2.25rem;
 }
 
 .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--mono);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  letter-spacing: 0.09em;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  inline-size: fit-content;
 }
 
 .btn {
@@ -163,23 +182,25 @@ a {
   justify-content: center;
   gap: 0.5rem;
   min-block-size: 48px;
-  padding-inline: 1.25rem;
+  padding-inline: 1.375rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--gradient-btn);
   color: var(--accent-contrast);
+  box-shadow: 0 8px 22px -6px light-dark(rgba(91, 70, 246, 0.45), rgba(99, 102, 241, 0.4));
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px light-dark(rgba(91, 70, 246, 0.55), rgba(99, 102, 241, 0.55));
 }
 
 .btn-secondary {
@@ -190,6 +211,8 @@ a {
 
 .btn-secondary:hover {
   background: var(--surface-muted);
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
 @media (forced-colors: active) {
@@ -198,5 +221,10 @@ a {
   input,
   textarea {
     border: 1px solid ButtonText;
+  }
+
+  .section-eyebrow {
+    background: none;
+    color: Highlight;
   }
 }

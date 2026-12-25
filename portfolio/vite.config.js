@@ -8,6 +8,6 @@ export default defineConfig({
     
     apply: 'serve',
   },
-  base: './',
+  base: '/my-portfolio/',
   plugins: [vue()],
 })

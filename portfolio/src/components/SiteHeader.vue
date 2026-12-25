@@ -388,18 +388,20 @@ onBeforeUnmount(() => {
     display: inline-flex;
   }
 }
+</style>
 
-:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .theme-to-dark {
+<style>
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-to-dark {
   display: none;
 }
-:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .theme-to-light {
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-to-light {
   display: inline-flex;
 }
 
-:global(:root:has(> head > meta[name='color-scheme'][content='light'])) .theme-to-dark {
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-to-dark {
   display: inline-flex;
 }
-:global(:root:has(> head > meta[name='color-scheme'][content='light'])) .theme-to-light {
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-to-light {
   display: none;
 }
 </style>
